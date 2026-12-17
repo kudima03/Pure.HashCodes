@@ -10,7 +10,7 @@ Deterministic hash code generation for the **Pure** ecosystem — stable, byte-e
 
 ## Overview
 
-`Pure.HashCodes` provides a single entry point — `DeterminedHash` — that produces a stable, ordered sequence of bytes for any value implementing a `Pure.Primitives.Abstractions` interface. Unlike `object.GetHashCode()`, the output is deterministic across processes and runtimes and can be combined from multiple fields into a single compound hash.
+`Pure.HashCodes` provides a single entry point — `DeterminedHash` — that produces a stable, ordered sequence of bytes for any value implementing a `Pure.Primitives.Abstractions` interface. Unlike `object.GetHashCode()`, the output is deterministic across processes and runtimes and can be combined from multiple hashes into a single compound hash (order-insensitively; see [Combining multiple fields](#combining-multiple-fields)).
 
 `GetHashCode()` and `ToString()` are intentionally unsupported on `DeterminedHash` and throw `NotSupportedException` — callers must consume the byte sequence directly.
 
@@ -35,14 +35,14 @@ Deterministic hash code generation for the **Pure** ecosystem — stable, byte-e
 | `DeterminedHash(INumber<ushort>)` | Unsigned 16-bit integer |
 | `DeterminedHash(IGuid)` | GUID value |
 | `DeterminedHash(IString)` | String value |
-| `DeterminedHash(IEnumerable<IDeterminedHash>)` | Aggregated compound hash |
+| `DeterminedHash(IEnumerable<IDeterminedHash>)` | Aggregated compound hash — **order-insensitive** (child hashes are sorted before hashing; see [Combining fields](#combining-multiple-fields)) |
 | `DeterminedHash(IEnumerable<byte>)` | Raw byte sequence |
 
 ## Design Principles
 
 - **Deterministic** — identical inputs always produce identical byte sequences, regardless of runtime or process lifetime.
 - **Abstraction-driven** — works exclusively with `Pure.Primitives.Abstractions` interfaces, not concrete types.
-- **Composable** — multiple `DeterminedHash` values can be aggregated into a single compound hash via `IEnumerable<IDeterminedHash>`.
+- **Composable** — multiple `DeterminedHash` values can be aggregated into a single compound hash via `IEnumerable<IDeterminedHash>`. The aggregate has set semantics: the order of the child hashes does not affect the result.
 - **AOT-compatible** — the library is fully compatible with Native AOT compilation.
 
 ## Dependencies
@@ -76,14 +76,27 @@ INumber<int> id = new Int(42);
 IEnumerable<byte> hashBytes = new DeterminedHash(id);
 ```
 
-Combine multiple fields into a compound hash:
+### Combining multiple fields
+
+Combine several hashes into one compound hash:
 
 ```csharp
 using Pure.HashCodes;
 using Pure.HashCodes.Abstractions;
+using Pure.Primitives.Number;
 
-IDeterminedHash nameHash = new DeterminedHash(name);
-IDeterminedHash dateHash = new DeterminedHash(birthDate);
+IDeterminedHash xHash = new DeterminedHash(new Int(1));
+IDeterminedHash yHash = new DeterminedHash(new Int(2));
 
-IEnumerable<byte> compound = new DeterminedHash(new[] { nameHash, dateHash });
+IEnumerable<byte> compound = new DeterminedHash(new[] { xHash, yHash });
 ```
+
+> **Warning: the aggregate ignores order.** `DeterminedHash(IEnumerable<IDeterminedHash>)` sorts the child hashes (byte-wise) before hashing them, so it has set semantics. `new DeterminedHash(new[] { xHash, yHash })` and `new DeterminedHash(new[] { yHash, xHash })` produce the same bytes. For a type with two fields of the same primitive type, for example `Point(X: 1, Y: 2)` and `Point(X: 2, Y: 1)`, the compound hashes are **equal**. Use this constructor only when the order of the parts is irrelevant (for example hashing an unordered collection), not for positional fields.
+
+The library has no dedicated order-preserving combinator for hashes. If you need one, the only option within the public API is to concatenate the child hash bytes in field order and pass them to the raw-bytes constructor, `DeterminedHash(IEnumerable<byte>)`, which SHA-256-hashes the bytes as given:
+
+```csharp
+IEnumerable<byte> ordered = new DeterminedHash(new[] { xHash, yHash }.SelectMany(x => x));
+```
+
+With this form, swapping `xHash` and `yHash` gives a different result. Be aware that it adds no type marker, so it is indistinguishable from the raw-bytes hash of the same concatenated bytes (see [#241](https://github.com/kudima03/Pure.HashCodes/issues/241), which tracks the same lack of a type prefix on the aggregate).
