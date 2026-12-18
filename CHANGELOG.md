@@ -8,6 +8,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- `DeterminedHash` constructors for `INumber<long>`, `INumber<ulong>`,
+  `INumber<short>`, and `INumber<decimal>`. Equal decimals hash the same
+  regardless of trailing zeros.
+
 ### Fixed
 - Hashing nested aggregates no longer re-computes every child hash on each
   sort comparison; each child is now computed once. Hash values are unchanged.
