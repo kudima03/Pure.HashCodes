@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Security.Cryptography;
+using System.Text;
 using Pure.HashCodes.Internals;
 using Pure.Primitives.String;
 using String = Pure.Primitives.String.String;
@@ -31,7 +32,7 @@ public sealed record HashFromStringTests
             150,
         ];
 
-        byte[] valueBytes = "Hello, world!!!"u8.ToArray();
+        byte[] valueBytes = Encoding.Unicode.GetBytes("Hello, world!!!");
         byte[] valueBytesWithTypeCode = [.. typePrefix, .. valueBytes];
 
         byte[] expectedHash = SHA256.HashData(valueBytesWithTypeCode);
@@ -76,7 +77,7 @@ public sealed record HashFromStringTests
             150,
         ];
 
-        byte[] valueBytes = "Hello, world!!!"u8.ToArray();
+        byte[] valueBytes = Encoding.Unicode.GetBytes("Hello, world!!!");
         byte[] valueBytesWithTypeCode = [.. typePrefix, .. valueBytes];
 
         byte[] expectedHash = SHA256.HashData(valueBytesWithTypeCode);
@@ -124,12 +125,26 @@ public sealed record HashFromStringTests
             150,
         ];
 
-        byte[] valueBytes = "Hello, world!!!"u8.ToArray();
+        byte[] valueBytes = Encoding.Unicode.GetBytes("Hello, world!!!");
         byte[] valueBytesWithTypeCode = [.. typePrefix, .. valueBytes];
 
         Assert.Equal(
             SHA256.HashData(valueBytesWithTypeCode),
             new HashFromString(new String("Hello, world!!!"))
+        );
+    }
+
+    [Fact]
+    public void ProduceDifferentHashesForUnpairedSurrogates()
+    {
+        string[] values = ["\uD800", "\uDBFF", "\uDC00", "\uFFFD"];
+
+        Assert.Equal(
+            values.Length,
+            values
+                .Select(x => Convert.ToHexString([.. new HashFromString(new String(x))]))
+                .Distinct()
+                .Count()
         );
     }
 
