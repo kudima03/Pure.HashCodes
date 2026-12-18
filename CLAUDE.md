@@ -46,7 +46,7 @@ This is a **NuGet library** providing deterministic, byte-enumerable hash codes 
 
 **Tests:** xunit, targeting `net11.0`. Internal types are visible to `Pure.HashCodes.Tests` via `InternalsVisibleTo`. CI enforces ≥ 98% code coverage.
 
-**Benchmarks:** BenchmarkDotNet, targeting `net10.0` (output executable). CI runs on a self-hosted `benchmarks` runner and fails if any benchmark regresses beyond 110% of the cached baseline.
+**Benchmarks:** BenchmarkDotNet, targeting `net10.0` (output executable). Run them locally; CI does not run benchmarks, so performance regressions are not detected automatically.
 
 ## Code Style
 

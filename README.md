@@ -3,7 +3,6 @@
 Deterministic hash code generation for the **Pure** ecosystem — stable, byte-enumerable hashes over immutable primitive types.
 
 [![.NET build & test](https://github.com/kudima03/Pure.HashCodes/actions/workflows/build-and-test.yml/badge.svg?branch=main)](https://github.com/kudima03/Pure.HashCodes/actions/workflows/build-and-test.yml)
-[![Benchmarks](https://github.com/kudima03/Pure.HashCodes/actions/workflows/Benchmarks.yml/badge.svg?branch=main)](https://github.com/kudima03/Pure.HashCodes/actions/workflows/Benchmarks.yml)
 [![Build and Deploy](https://github.com/kudima03/Pure.HashCodes/actions/workflows/publish-nuget.yml/badge.svg?branch=main)](https://github.com/kudima03/Pure.HashCodes/actions/workflows/publish-nuget.yml)
 [![NuGet](https://img.shields.io/nuget/v/Pure.HashCodes)](https://www.nuget.org/packages/Pure.HashCodes)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE.txt)
