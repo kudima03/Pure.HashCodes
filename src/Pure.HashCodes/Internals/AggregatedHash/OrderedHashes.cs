@@ -3,7 +3,7 @@ using Pure.HashCodes.Abstractions;
 
 namespace Pure.HashCodes.Internals.AggregatedHash;
 
-internal sealed record OrderedHashes : IEnumerable<IDeterminedHash>
+internal sealed record OrderedHashes : IEnumerable<byte[]>
 {
     private readonly IEnumerable<IDeterminedHash> _hashes;
 
@@ -12,9 +12,12 @@ internal sealed record OrderedHashes : IEnumerable<IDeterminedHash>
         _hashes = hashes;
     }
 
-    public IEnumerator<IDeterminedHash> GetEnumerator()
+    public IEnumerator<byte[]> GetEnumerator()
     {
-        return _hashes.Order(new DeterminedHashComparer()).GetEnumerator();
+        return _hashes
+            .Select(hash => hash.ToArray())
+            .Order(new DeterminedHashComparer())
+            .GetEnumerator();
     }
 
     IEnumerator IEnumerable.GetEnumerator()

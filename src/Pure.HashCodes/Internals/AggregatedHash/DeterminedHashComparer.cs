@@ -1,30 +1,10 @@
-using System.Collections.Immutable;
-using Pure.HashCodes.Abstractions;
-
 namespace Pure.HashCodes.Internals.AggregatedHash;
 
-internal sealed class DeterminedHashComparer : IComparer<IDeterminedHash>
+internal sealed class DeterminedHashComparer : IComparer<byte[]>
 {
-    public int Compare(IDeterminedHash? first, IDeterminedHash? second)
+    public int Compare(byte[]? first, byte[]? second)
     {
-        if (ReferenceEquals(first, second))
-        {
-            return 0;
-        }
-
-        IImmutableList<byte> firstHashBytes = first!.ToImmutableArray();
-        IImmutableList<byte> secondHashBytes = second!.ToImmutableArray();
-
-        return firstHashBytes
-            .Zip(
-                secondHashBytes,
-                (elementInFirst, elementInSecond) =>
-                    elementInFirst.CompareTo(elementInSecond)
-            )
-            .FirstOrDefault(
-                cmp => cmp != 0,
-                firstHashBytes.Count.CompareTo(secondHashBytes.Count)
-            );
+        return first.AsSpan().SequenceCompareTo(second);
     }
 
     public override int GetHashCode()
