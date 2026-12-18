@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Text;
 using Pure.HashCodes.Abstractions;
 using Pure.Primitives.Abstractions.String;
 
@@ -37,7 +36,7 @@ internal sealed record HashFromString : IDeterminedHash
     public IEnumerator<byte> GetEnumerator()
     {
         return new HashFromBytes(
-            TypePrefix.Concat(Encoding.UTF8.GetBytes(_value.TextValue))
+            TypePrefix.Concat(new Utf16Bytes(_value.TextValue))
         ).GetEnumerator();
     }
 
