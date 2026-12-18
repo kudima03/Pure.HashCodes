@@ -36,7 +36,7 @@ internal sealed record HashFromChar : IDeterminedHash
     public IEnumerator<byte> GetEnumerator()
     {
         return new HashFromBytes(
-            TypePrefix.Concat(BitConverter.GetBytes(_value.CharValue))
+            TypePrefix.Concat(new LittleEndianBytes<char>(_value.CharValue))
         ).GetEnumerator();
     }
 

@@ -36,7 +36,11 @@ internal sealed record HashFromDouble : IDeterminedHash
     public IEnumerator<byte> GetEnumerator()
     {
         return new HashFromBytes(
-            TypePrefix.Concat(BitConverter.GetBytes(_value.NumberValue))
+            TypePrefix.Concat(
+                new LittleEndianBytes<long>(
+                    BitConverter.DoubleToInt64Bits(_value.NumberValue)
+                )
+            )
         ).GetEnumerator();
     }
 

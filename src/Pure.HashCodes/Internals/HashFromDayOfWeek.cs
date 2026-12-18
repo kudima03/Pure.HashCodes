@@ -36,7 +36,9 @@ internal sealed record HashFromDayOfWeek : IDeterminedHash
     public IEnumerator<byte> GetEnumerator()
     {
         return new HashFromBytes(
-            TypePrefix.Concat(BitConverter.GetBytes(_value.DayNumberValue.NumberValue))
+            TypePrefix.Concat(
+                new LittleEndianBytes<ushort>(_value.DayNumberValue.NumberValue)
+            )
         ).GetEnumerator();
     }
 
