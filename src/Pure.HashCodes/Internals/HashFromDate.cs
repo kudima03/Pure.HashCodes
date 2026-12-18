@@ -35,9 +35,15 @@ internal sealed record HashFromDate : IDeterminedHash
 
     public IEnumerator<byte> GetEnumerator()
     {
-        byte[] yearBytes = BitConverter.GetBytes(_value.Year.NumberValue);
-        byte[] monthBytes = BitConverter.GetBytes(_value.Month.NumberValue);
-        byte[] dayBytes = BitConverter.GetBytes(_value.Day.NumberValue);
+        IEnumerable<byte> yearBytes = new LittleEndianBytes<ushort>(
+            _value.Year.NumberValue
+        );
+        IEnumerable<byte> monthBytes = new LittleEndianBytes<ushort>(
+            _value.Month.NumberValue
+        );
+        IEnumerable<byte> dayBytes = new LittleEndianBytes<ushort>(
+            _value.Day.NumberValue
+        );
 
         IEnumerable<byte> concatenated = TypePrefix
             .Concat(yearBytes)

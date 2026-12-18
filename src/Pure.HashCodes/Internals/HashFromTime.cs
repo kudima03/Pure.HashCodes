@@ -35,12 +35,24 @@ internal sealed record HashFromTime : IDeterminedHash
 
     public IEnumerator<byte> GetEnumerator()
     {
-        byte[] hourBytes = BitConverter.GetBytes(_value.Hour.NumberValue);
-        byte[] minutesBytes = BitConverter.GetBytes(_value.Minute.NumberValue);
-        byte[] secondBytes = BitConverter.GetBytes(_value.Second.NumberValue);
-        byte[] millisecondsBytes = BitConverter.GetBytes(_value.Millisecond.NumberValue);
-        byte[] microsecondsBytes = BitConverter.GetBytes(_value.Microsecond.NumberValue);
-        byte[] nanosecondsBytes = BitConverter.GetBytes(_value.Nanosecond.NumberValue);
+        IEnumerable<byte> hourBytes = new LittleEndianBytes<ushort>(
+            _value.Hour.NumberValue
+        );
+        IEnumerable<byte> minutesBytes = new LittleEndianBytes<ushort>(
+            _value.Minute.NumberValue
+        );
+        IEnumerable<byte> secondBytes = new LittleEndianBytes<ushort>(
+            _value.Second.NumberValue
+        );
+        IEnumerable<byte> millisecondsBytes = new LittleEndianBytes<ushort>(
+            _value.Millisecond.NumberValue
+        );
+        IEnumerable<byte> microsecondsBytes = new LittleEndianBytes<ushort>(
+            _value.Microsecond.NumberValue
+        );
+        IEnumerable<byte> nanosecondsBytes = new LittleEndianBytes<ushort>(
+            _value.Nanosecond.NumberValue
+        );
 
         IEnumerable<byte> concatenated = TypePrefix
             .Concat(hourBytes)

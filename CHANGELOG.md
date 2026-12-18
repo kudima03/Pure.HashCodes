@@ -11,6 +11,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 - Hashing nested aggregates no longer re-computes every child hash on each
   sort comparison; each child is now computed once. Hash values are unchanged.
+- Numeric, character and date/time hashes now always use little-endian bytes, so
+  they no longer depend on the byte order of the machine. Hash values change
+  only on big-endian platforms.
 
 ## [2.2.0] — 2026-11-11
 

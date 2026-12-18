@@ -36,7 +36,11 @@ internal sealed record HashFromFloat : IDeterminedHash
     public IEnumerator<byte> GetEnumerator()
     {
         return new HashFromBytes(
-            TypePrefix.Concat(BitConverter.GetBytes(_value.NumberValue))
+            TypePrefix.Concat(
+                new LittleEndianBytes<int>(
+                    BitConverter.SingleToInt32Bits(_value.NumberValue)
+                )
+            )
         ).GetEnumerator();
     }
 
