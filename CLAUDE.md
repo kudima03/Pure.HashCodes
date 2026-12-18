@@ -28,7 +28,7 @@ dotnet run --configuration Release
 This is a **NuGet library** providing deterministic, byte-enumerable hash codes for primitive types from the Pure ecosystem.
 
 **Public API — one type:**
-- `DeterminedHash` (`sealed record`) — implements `IDeterminedHash : IEnumerable<byte>`. Accepts any `Pure.Primitives.Abstractions` interface type via overloaded constructors, plus `IEnumerable<IDeterminedHash>` for compound hashes and `IEnumerable<byte>` for raw bytes. `GetHashCode()` and `ToString()` intentionally throw `NotSupportedException`.
+- `DeterminedHash` (`sealed record`) — implements `IDeterminedHash : IEnumerable<byte>`. Accepts any `Pure.Primitives.Abstractions` interface type via overloaded constructors, plus `IEnumerable<IDeterminedHash>` for compound hashes (child hashes are sorted first, so the aggregate is order-insensitive) and `IEnumerable<byte>` for raw bytes. `GetHashCode()` and `ToString()` intentionally throw `NotSupportedException`.
 
 **Internal structure:**
 - `Pure.HashCodes.Internals/` — one internal sealed class per primitive type (`HashFromBool`, `HashFromChar`, `HashFromDate`, etc.), each implementing `IDeterminedHash`.
