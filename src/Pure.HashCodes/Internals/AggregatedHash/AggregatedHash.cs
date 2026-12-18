@@ -5,6 +5,26 @@ namespace Pure.HashCodes.Internals.AggregatedHash;
 
 internal sealed record AggregatedHash : IDeterminedHash
 {
+    private static readonly byte[] TypePrefix =
+    [
+        253,
+        136,
+        162,
+        1,
+        122,
+        210,
+        93,
+        114,
+        140,
+        219,
+        182,
+        209,
+        13,
+        83,
+        67,
+        99,
+    ];
+
     private readonly IEnumerable<IDeterminedHash> _hashes;
 
     public AggregatedHash(params IDeterminedHash[] hashes)
@@ -18,7 +38,7 @@ internal sealed record AggregatedHash : IDeterminedHash
     public IEnumerator<byte> GetEnumerator()
     {
         return new HashFromBytes(
-            new OrderedHashes(_hashes).SelectMany(x => x)
+            TypePrefix.Concat(new OrderedHashes(_hashes).SelectMany(x => x))
         ).GetEnumerator();
     }
 
