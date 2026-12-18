@@ -36,7 +36,7 @@ This is a **NuGet library** providing deterministic, byte-enumerable hash codes 
 
 **Dependencies on Pure packages:**
 - `Pure.HashCodes.Abstractions` supplies the `IDeterminedHash` interface — the return type of every hash operation.
-- `Pure.Primitives.Abstractions` supplies the input interfaces (`IBool`, `IChar`, `IDate`, `ITime`, `IDateTime`, `IDayOfWeek`, `INumber<T>`, `IGuid`, `IString`) — `DeterminedHash` constructors accept only these abstractions, never concrete types.
+- `Pure.Primitives.Abstractions` supplies the input interfaces (`IBool`, `IChar`, `IDate`, `ITime`, `IDateTime`, `IDayOfWeek`, `INumber<T>` for `double`, `float`, `int`, `uint`, `ushort`, `long`, `ulong`, `short` and `decimal`, `IGuid`, `IString`) — `DeterminedHash` constructors accept only these abstractions, never concrete types.
 
 **Multi-targeting:** `net7.0;net8.0;net9.0;net10.0;net11.0`. All code must remain AOT-compatible (`IsAotCompatible = true`).
 

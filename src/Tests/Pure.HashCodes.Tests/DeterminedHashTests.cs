@@ -23,6 +23,7 @@ using Pure.Primitives.Random.Number;
 using Pure.Primitives.Random.String;
 using Pure.Primitives.Random.Time;
 using Char = Pure.Primitives.Char.Char;
+using Decimal = Pure.Primitives.Number.Decimal;
 using Double = Pure.Primitives.Number.Double;
 using String = Pure.Primitives.String.String;
 
@@ -43,6 +44,10 @@ public sealed record DeterminedHashTests
             new DeterminedHash(new Int(BitConverter.ToInt32(bytes))),
             new DeterminedHash(new UInt(BitConverter.ToUInt32(bytes))),
             new DeterminedHash(new UShort(BitConverter.ToUInt16(bytes.AsSpan(0, 2)))),
+            new DeterminedHash(new Long(BitConverter.ToInt64(bytes))),
+            new DeterminedHash(new ULong(BitConverter.ToUInt64(bytes))),
+            new DeterminedHash(new Short(BitConverter.ToInt16(bytes.AsSpan(0, 2)))),
+            new DeterminedHash(new Decimal(BitConverter.ToInt32(bytes))),
             new DeterminedHash(new String(Encoding.Default.GetString(bytes))),
         ];
 
@@ -308,6 +313,78 @@ public sealed record DeterminedHashTests
 
         Assert.Equal(
             values.Select(x => new HashFromUShort(x)),
+            values.Select(x => new DeterminedHash(x)),
+            EqualityComparer<IDeterminedHash>.Create(
+                (hash1, hash2) => hash1!.SequenceEqual(hash2!)
+            )
+        );
+    }
+
+    [Fact]
+    public void ProduceCorrectLongHash()
+    {
+        IReadOnlyCollection<INumber<long>> values =
+        [
+            new Long(long.MinValue),
+            new Long(42),
+        ];
+
+        Assert.Equal(
+            values.Select(x => new HashFromLong(x)),
+            values.Select(x => new DeterminedHash(x)),
+            EqualityComparer<IDeterminedHash>.Create(
+                (hash1, hash2) => hash1!.SequenceEqual(hash2!)
+            )
+        );
+    }
+
+    [Fact]
+    public void ProduceCorrectULongHash()
+    {
+        IReadOnlyCollection<INumber<ulong>> values =
+        [
+            new ULong(ulong.MaxValue),
+            new ULong(42),
+        ];
+
+        Assert.Equal(
+            values.Select(x => new HashFromULong(x)),
+            values.Select(x => new DeterminedHash(x)),
+            EqualityComparer<IDeterminedHash>.Create(
+                (hash1, hash2) => hash1!.SequenceEqual(hash2!)
+            )
+        );
+    }
+
+    [Fact]
+    public void ProduceCorrectShortHash()
+    {
+        IReadOnlyCollection<INumber<short>> values =
+        [
+            new Short(short.MinValue),
+            new Short(42),
+        ];
+
+        Assert.Equal(
+            values.Select(x => new HashFromShort(x)),
+            values.Select(x => new DeterminedHash(x)),
+            EqualityComparer<IDeterminedHash>.Create(
+                (hash1, hash2) => hash1!.SequenceEqual(hash2!)
+            )
+        );
+    }
+
+    [Fact]
+    public void ProduceCorrectDecimalHash()
+    {
+        IReadOnlyCollection<INumber<decimal>> values =
+        [
+            new Decimal(decimal.MinValue),
+            new Decimal(4.2m),
+        ];
+
+        Assert.Equal(
+            values.Select(x => new HashFromDecimal(x)),
             values.Select(x => new DeterminedHash(x)),
             EqualityComparer<IDeterminedHash>.Create(
                 (hash1, hash2) => hash1!.SequenceEqual(hash2!)

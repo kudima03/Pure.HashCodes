@@ -49,6 +49,14 @@ public class DeterminedHashBenchmarks
 
     private readonly INumber<ushort> _ushort = new MaxUshort();
 
+    private readonly INumber<long> _long = new Long(long.MaxValue);
+
+    private readonly INumber<ulong> _ulong = new ULong(ulong.MaxValue);
+
+    private readonly INumber<short> _short = new Short(short.MaxValue);
+
+    private readonly INumber<decimal> _decimal = new Decimal(decimal.MaxValue);
+
     private readonly IGuid _guid = new Guid();
 
     private readonly IString _string = new String(
@@ -124,6 +132,30 @@ public class DeterminedHashBenchmarks
     public int HashesUshort()
     {
         return new DeterminedHash(_ushort).Count();
+    }
+
+    [Benchmark]
+    public int HashesLong()
+    {
+        return new DeterminedHash(_long).Count();
+    }
+
+    [Benchmark]
+    public int HashesUlong()
+    {
+        return new DeterminedHash(_ulong).Count();
+    }
+
+    [Benchmark]
+    public int HashesShort()
+    {
+        return new DeterminedHash(_short).Count();
+    }
+
+    [Benchmark]
+    public int HashesDecimal()
+    {
+        return new DeterminedHash(_decimal).Count();
     }
 
     [Benchmark]

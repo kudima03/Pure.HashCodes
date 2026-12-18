@@ -51,6 +51,18 @@ public sealed record DeterminedHash : IDeterminedHash
     public DeterminedHash(INumber<ushort> value)
         : this(new HashFromUShort(value)) { }
 
+    public DeterminedHash(INumber<long> value)
+        : this(new HashFromLong(value)) { }
+
+    public DeterminedHash(INumber<ulong> value)
+        : this(new HashFromULong(value)) { }
+
+    public DeterminedHash(INumber<short> value)
+        : this(new HashFromShort(value)) { }
+
+    public DeterminedHash(INumber<decimal> value)
+        : this(new HashFromDecimal(value)) { }
+
     public DeterminedHash(IGuid value)
         : this(new HashFromGuid(value)) { }
 

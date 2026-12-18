@@ -32,6 +32,10 @@ Deterministic hash code generation for the **Pure** ecosystem — stable, byte-e
 | `DeterminedHash(INumber<int>)` | Signed 32-bit integer |
 | `DeterminedHash(INumber<uint>)` | Unsigned 32-bit integer |
 | `DeterminedHash(INumber<ushort>)` | Unsigned 16-bit integer |
+| `DeterminedHash(INumber<long>)` | Signed 64-bit integer |
+| `DeterminedHash(INumber<ulong>)` | Unsigned 64-bit integer |
+| `DeterminedHash(INumber<short>)` | Signed 16-bit integer |
+| `DeterminedHash(INumber<decimal>)` | 128-bit decimal; equal values such as `1.0` and `1.00` hash the same |
 | `DeterminedHash(IGuid)` | GUID value |
 | `DeterminedHash(IString)` | String value |
 | `DeterminedHash(IEnumerable<IDeterminedHash>)` | Aggregated compound hash — **order-insensitive** (child hashes are sorted before hashing; see [Combining fields](#combining-multiple-fields)) |
