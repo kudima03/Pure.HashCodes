@@ -25,14 +25,14 @@ public sealed record OrderedHashTests
         ];
 
         IEnumerable actualHash = new OrderedHashes(hashCollection);
-        IDeterminedHash[] actualTypedHash = new OrderedHashes(hashCollection).ToArray();
+        byte[][] actualTypedHash = new OrderedHashes(hashCollection).ToArray();
 
         int index = 0;
         bool equal = true;
 
         foreach (object element in actualHash)
         {
-            if (!((IDeterminedHash)element).SequenceEqual(actualTypedHash[index++]))
+            if (!((byte[])element).SequenceEqual(actualTypedHash[index++]))
             {
                 equal = false;
                 break;
@@ -56,6 +56,7 @@ public sealed record OrderedHashTests
 
         Assert.True(
             hashes
+                .Select(hash => hash.ToArray())
                 .Order(new DeterminedHashComparer())
                 .Zip(new OrderedHashes(hashes), (x, y) => x.SequenceEqual(y))
                 .Distinct()

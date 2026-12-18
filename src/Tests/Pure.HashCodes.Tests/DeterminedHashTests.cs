@@ -2,6 +2,7 @@ using System.Collections;
 using System.Text;
 using Pure.HashCodes.Abstractions;
 using Pure.HashCodes.Internals;
+using Pure.HashCodes.Tests.Fakes;
 using Pure.Primitives.Abstractions.Bool;
 using Pure.Primitives.Abstractions.Char;
 using Pure.Primitives.Abstractions.Date;
@@ -323,6 +324,43 @@ public sealed record DeterminedHashTests
             "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
             Convert.ToHexString(new DeterminedHash(hashCollection).ToArray())
         );
+    }
+
+    [Fact]
+    public void ProduceKnownAggregatedHash()
+    {
+        Assert.Equal(
+            "0A496234A5B005FDAF1CD2241736B513C1FF0E82F2F38251531BFDC91912BFE8",
+            Convert.ToHexString([
+                .. new DeterminedHash([
+                    new DeterminedHash(new Int(1)),
+                    new DeterminedHash(new Int(2)),
+                    new DeterminedHash(new Int(3)),
+                ]),
+            ])
+        );
+    }
+
+    [Fact]
+    public void EnumeratesEachLeafOfNestedAggregateOnce()
+    {
+        CountingHash[] leaves =
+        [
+            .. Enumerable
+                .Range(0, 64)
+                .Select(i => new CountingHash(new DeterminedHash(new Int(i)))),
+        ];
+
+        IEnumerable<IDeterminedHash> rows = leaves
+            .Chunk(4)
+            .Select(chunk => new DeterminedHash(chunk));
+
+        IEnumerable<IDeterminedHash> tables = rows.Chunk(4)
+            .Select(chunk => new DeterminedHash(chunk));
+
+        _ = new DeterminedHash(tables).ToArray();
+
+        Assert.All(leaves, leaf => Assert.Equal(1, leaf.Enumerations));
     }
 
     [Fact]

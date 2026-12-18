@@ -6,6 +6,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Fixed
+- Hashing nested aggregates no longer re-computes every child hash on each
+  sort comparison; each child is now computed once. Hash values are unchanged.
+
 ## [2.2.0] — 2026-11-11
 
 ### Added
