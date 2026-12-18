@@ -17,8 +17,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Breaking:** strings are now hashed as UTF-16 little-endian code units instead
   of UTF-8, so every `IString` hash value changes, as does every aggregate that
   contains one. Persisted hashes must be recomputed.
+- **Breaking:** aggregated hashes now include a type prefix, like every other hash
+  except raw bytes, so every aggregate hash value changes, including that of an
+  empty collection. Persisted hashes must be recomputed.
 
 ### Fixed
+- An aggregate no longer has the same hash as the raw bytes of its child hashes.
 - Strings with unpaired surrogates no longer share a hash with each other or with
   strings containing U+FFFD.
 - Hashing nested aggregates no longer re-computes every child hash on each

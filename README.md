@@ -102,4 +102,4 @@ The library has no dedicated order-preserving combinator for hashes. If you need
 IEnumerable<byte> ordered = new DeterminedHash(new[] { xHash, yHash }.SelectMany(x => x));
 ```
 
-With this form, swapping `xHash` and `yHash` gives a different result. Be aware that it adds no type marker, so it is indistinguishable from the raw-bytes hash of the same concatenated bytes (see [#241](https://github.com/kudima03/Pure.HashCodes/issues/241), which tracks the same lack of a type prefix on the aggregate).
+With this form, swapping `xHash` and `yHash` gives a different result. Be aware that, unlike the aggregate and every single-value hash, it adds no type marker, so it is indistinguishable from the raw-bytes hash of the same concatenated bytes.

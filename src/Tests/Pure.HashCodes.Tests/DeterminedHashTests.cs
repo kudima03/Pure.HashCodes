@@ -398,7 +398,7 @@ public sealed record DeterminedHashTests
         IReadOnlyCollection<IDeterminedHash> hashCollection = [];
 
         Assert.Equal(
-            "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+            "C67B04B8E8BD27085BB498CB398E94D8E3DE3EB1F89CCF8B6CB5731E5299A3EA",
             Convert.ToHexString(new DeterminedHash(hashCollection).ToArray())
         );
     }
@@ -407,7 +407,7 @@ public sealed record DeterminedHashTests
     public void ProduceKnownAggregatedHash()
     {
         Assert.Equal(
-            "0A496234A5B005FDAF1CD2241736B513C1FF0E82F2F38251531BFDC91912BFE8",
+            "7DDF5AA9C598464FD161F77775AC70B741E8CEA7C3B18703BC12DE6C4525FF34",
             Convert.ToHexString([
                 .. new DeterminedHash([
                     new DeterminedHash(new Int(1)),
@@ -415,6 +415,24 @@ public sealed record DeterminedHashTests
                     new DeterminedHash(new Int(3)),
                 ]),
             ])
+        );
+    }
+
+    [Fact]
+    public void AggregatedHashDiffersFromRawBytesHash()
+    {
+        IDeterminedHash child = new DeterminedHash(new Int(7));
+        IReadOnlyCollection<IDeterminedHash> children = [child];
+        IReadOnlyCollection<IDeterminedHash> noChildren = [];
+        IReadOnlyCollection<byte> noBytes = [];
+
+        Assert.NotEqual<byte>(
+            new DeterminedHash(children),
+            new DeterminedHash(child.AsEnumerable())
+        );
+        Assert.NotEqual<byte>(
+            new DeterminedHash(noChildren),
+            new DeterminedHash(noBytes)
         );
     }
 
