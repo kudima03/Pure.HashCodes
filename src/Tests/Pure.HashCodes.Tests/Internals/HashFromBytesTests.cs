@@ -86,6 +86,21 @@ public sealed record HashFromBytesTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        HashFromBytes hash = new HashFromBytes([]);
+        _ = Assert.Throws<NotSupportedException>(() => hash.Equals(hash));
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new HashFromBytes([]).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

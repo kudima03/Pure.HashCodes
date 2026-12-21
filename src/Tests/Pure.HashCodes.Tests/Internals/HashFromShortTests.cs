@@ -133,6 +133,21 @@ public sealed record HashFromShortTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        HashFromShort hash = new HashFromShort(new Short(0x0102));
+        _ = Assert.Throws<NotSupportedException>(() => hash.Equals(hash));
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new HashFromShort(new Short(0x0102)).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

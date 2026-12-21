@@ -32,6 +32,21 @@ public sealed record DeterminedHashComparerTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        DeterminedHashComparer comparer = new DeterminedHashComparer();
+        _ = Assert.Throws<NotSupportedException>(() => comparer.Equals(comparer));
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new DeterminedHashComparer().Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

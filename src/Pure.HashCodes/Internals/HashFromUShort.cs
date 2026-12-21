@@ -45,6 +45,11 @@ internal sealed record HashFromUShort : IDeterminedHash
         return GetEnumerator();
     }
 
+    public bool Equals(HashFromUShort? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

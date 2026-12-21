@@ -37,6 +37,19 @@ public sealed record Utf16BytesTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        Utf16Bytes bytes = new Utf16Bytes("A");
+        _ = Assert.Throws<NotSupportedException>(() => bytes.Equals(bytes));
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() => new Utf16Bytes("A").Equals(new object()));
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() => new Utf16Bytes("A").GetHashCode());

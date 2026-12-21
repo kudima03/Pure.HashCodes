@@ -47,6 +47,11 @@ internal sealed record AggregatedHash : IDeterminedHash
         return GetEnumerator();
     }
 
+    public bool Equals(AggregatedHash? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

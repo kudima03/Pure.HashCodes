@@ -7,6 +7,11 @@ internal sealed class DeterminedHashComparer : IComparer<byte[]>
         return first.AsSpan().SequenceCompareTo(second);
     }
 
+    public override bool Equals(object? obj)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

@@ -47,6 +47,11 @@ internal sealed record HashFromDayOfWeek : IDeterminedHash
         return GetEnumerator();
     }
 
+    public bool Equals(HashFromDayOfWeek? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

@@ -133,6 +133,21 @@ public sealed record HashFromIntTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        HashFromInt hash = new HashFromInt(new Int(123));
+        _ = Assert.Throws<NotSupportedException>(() => hash.Equals(hash));
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new HashFromInt(new Int(123)).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

@@ -49,6 +49,11 @@ internal sealed record HashFromFloat : IDeterminedHash
         return GetEnumerator();
     }
 
+    public bool Equals(HashFromFloat? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

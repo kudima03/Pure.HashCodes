@@ -25,6 +25,11 @@ internal sealed record LittleEndianBytes<T> : IEnumerable<byte>
         return GetEnumerator();
     }
 
+    public bool Equals(LittleEndianBytes<T>? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

@@ -479,6 +479,21 @@ public sealed record DeterminedHashTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        DeterminedHash hash = new DeterminedHash(new True());
+        _ = Assert.Throws<NotSupportedException>(() => hash.Equals(hash));
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new DeterminedHash(new True()).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

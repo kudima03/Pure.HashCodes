@@ -28,10 +28,10 @@ dotnet run --configuration Release
 This is a **NuGet library** providing deterministic, byte-enumerable hash codes for primitive types from the Pure ecosystem.
 
 **Public API — one type:**
-- `DeterminedHash` (`sealed record`) — implements `IDeterminedHash : IEnumerable<byte>`. Accepts any `Pure.Primitives.Abstractions` interface type via overloaded constructors, plus `IEnumerable<IDeterminedHash>` for compound hashes (child hashes are sorted first, so the aggregate is order-insensitive) and `IEnumerable<byte>` for raw bytes. `GetHashCode()` and `ToString()` intentionally throw `NotSupportedException`.
+- `DeterminedHash` (`sealed record`) — implements `IDeterminedHash : IEnumerable<byte>`. Accepts any `Pure.Primitives.Abstractions` interface type via overloaded constructors, plus `IEnumerable<IDeterminedHash>` for compound hashes (child hashes are sorted first, so the aggregate is order-insensitive) and `IEnumerable<byte>` for raw bytes. `Equals()`, `GetHashCode()` and `ToString()` intentionally throw `NotSupportedException`; hashes are compared byte by byte (`SequenceEqual`).
 
 **Internal structure:**
-- `Pure.HashCodes.Internals/` — one internal sealed class per primitive type (`HashFromBool`, `HashFromChar`, `HashFromDate`, etc.), each implementing `IDeterminedHash`.
+- `Pure.HashCodes.Internals/` — one internal sealed class per primitive type (`HashFromBool`, `HashFromChar`, `HashFromDate`, etc.), each implementing `IDeterminedHash`. Every internal type throws `NotSupportedException` from `Equals`, `GetHashCode` and `ToString`, like `DeterminedHash`.
 - `Pure.HashCodes.Internals/AggregatedHash/` — `AggregatedHash` (combines multiple `IDeterminedHash`), `DeterminedHashComparer` (byte-by-byte comparison), `OrderedHashes`.
 
 **Dependencies on Pure packages:**

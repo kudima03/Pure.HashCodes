@@ -82,6 +82,11 @@ internal sealed record HashFromDateTime : IDeterminedHash
         return GetEnumerator();
     }
 
+    public bool Equals(HashFromDateTime? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();
