@@ -23,6 +23,11 @@ internal sealed record HashFromBytes : IDeterminedHash
         return GetEnumerator();
     }
 
+    public bool Equals(HashFromBytes? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

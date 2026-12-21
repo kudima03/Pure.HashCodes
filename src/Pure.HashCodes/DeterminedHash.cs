@@ -90,6 +90,11 @@ public sealed record DeterminedHash : IDeterminedHash
         return GetEnumerator();
     }
 
+    public bool Equals(DeterminedHash? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

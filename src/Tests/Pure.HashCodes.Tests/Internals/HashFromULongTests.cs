@@ -133,6 +133,21 @@ public sealed record HashFromULongTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        HashFromULong hash = new HashFromULong(new ULong(0xF102030405060708));
+        _ = Assert.Throws<NotSupportedException>(() => hash.Equals(hash));
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new HashFromULong(new ULong(0xF102030405060708)).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

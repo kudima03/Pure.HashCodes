@@ -25,6 +25,11 @@ internal sealed record OrderedHashes : IEnumerable<byte[]>
         return GetEnumerator();
     }
 
+    public bool Equals(OrderedHashes? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

@@ -45,6 +45,11 @@ internal sealed record HashFromInt : IDeterminedHash
         return GetEnumerator();
     }
 
+    public bool Equals(HashFromInt? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

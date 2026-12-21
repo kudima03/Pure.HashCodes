@@ -34,6 +34,11 @@ internal sealed record Utf16Bytes : IEnumerable<byte>
         return GetEnumerator();
     }
 
+    public bool Equals(Utf16Bytes? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

@@ -70,6 +70,11 @@ internal sealed record HashFromTime : IDeterminedHash
         return GetEnumerator();
     }
 
+    public bool Equals(HashFromTime? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

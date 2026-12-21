@@ -11,7 +11,7 @@ Deterministic hash code generation for the **Pure** ecosystem — stable, byte-e
 
 `Pure.HashCodes` provides a single entry point — `DeterminedHash` — that produces a stable, ordered sequence of bytes for any value implementing a `Pure.Primitives.Abstractions` interface. Unlike `object.GetHashCode()`, the output is deterministic across processes and runtimes and can be combined from multiple hashes into a single compound hash (order-insensitively; see [Combining multiple fields](#combining-multiple-fields)).
 
-`GetHashCode()` and `ToString()` are intentionally unsupported on `DeterminedHash` and throw `NotSupportedException` — callers must consume the byte sequence directly.
+`Equals()`, `GetHashCode()` and `ToString()` are intentionally unsupported on `DeterminedHash` and throw `NotSupportedException` — callers must consume the byte sequence directly. Compare hashes byte by byte with `SequenceEqual` (see [Comparing hashes](#comparing-hashes)), never with `Equals`.
 
 ## API
 
@@ -78,6 +78,23 @@ using Pure.Primitives.Number;
 INumber<int> id = new Int(42);
 IEnumerable<byte> hashBytes = new DeterminedHash(id);
 ```
+
+### Comparing hashes
+
+Two hashes are equal when their bytes are equal, so compare them with `SequenceEqual`:
+
+```csharp
+using Pure.HashCodes;
+using Pure.HashCodes.Abstractions;
+using Pure.Primitives.Number;
+
+IDeterminedHash first = new DeterminedHash(new Int(42));
+IDeterminedHash second = new DeterminedHash(new Int(42));
+
+bool equal = first.SequenceEqual(second); // true
+```
+
+`Equals` throws `NotSupportedException`, and so does `==` between two different `DeterminedHash` instances. The same applies to anything that calls `Equals` or `GetHashCode` on a hash: `Assert.Equal` on two variables of type `DeterminedHash`, `Distinct`, `HashSet<DeterminedHash>`, dictionary keys, and the generated `Equals` of a record that holds a hash.
 
 ### Combining multiple fields
 

@@ -63,6 +63,21 @@ public sealed record DecimalBytesTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        DecimalBytes bytes = new DecimalBytes(1m);
+        _ = Assert.Throws<NotSupportedException>(() => bytes.Equals(bytes));
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new DecimalBytes(1m).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

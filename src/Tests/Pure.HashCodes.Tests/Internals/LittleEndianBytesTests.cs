@@ -43,6 +43,21 @@ public sealed record LittleEndianBytesTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        LittleEndianBytes<int> bytes = new LittleEndianBytes<int>(1);
+        _ = Assert.Throws<NotSupportedException>(() => bytes.Equals(bytes));
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new LittleEndianBytes<int>(1).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

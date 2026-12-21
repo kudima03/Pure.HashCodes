@@ -20,6 +20,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Breaking:** aggregated hashes now include a type prefix, like every other hash
   except raw bytes, so every aggregate hash value changes, including that of an
   empty collection. Persisted hashes must be recomputed.
+- **Breaking:** `DeterminedHash.Equals` now throws `NotSupportedException`, like
+  `GetHashCode` and `ToString`. It used to compare the values the hashes were made
+  from instead of the hash bytes, so hashes of equal values could compare as
+  different. `==` between two different instances throws as well, and so does the
+  generated `Equals` of a record that holds a `DeterminedHash`. Compare hashes byte
+  by byte with `SequenceEqual`.
 
 ### Fixed
 - An aggregate no longer has the same hash as the raw bytes of its child hashes.

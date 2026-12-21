@@ -65,6 +65,21 @@ public sealed record OrderedHashTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        OrderedHashes hashes = new OrderedHashes([]);
+        _ = Assert.Throws<NotSupportedException>(() => hashes.Equals(hashes));
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new OrderedHashes([]).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

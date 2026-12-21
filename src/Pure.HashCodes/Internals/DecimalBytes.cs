@@ -31,6 +31,11 @@ internal sealed record DecimalBytes : IEnumerable<byte>
         return GetEnumerator();
     }
 
+    public bool Equals(DecimalBytes? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();
